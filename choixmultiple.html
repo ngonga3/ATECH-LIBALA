@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créez votre Menu de Mariage 'Atch Libala'</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.min.css">
+    <style>
+    :root {
+        /* --- Vos variables CSS d'origine (inchangées) --- */
+        --color-background: #ffffff;
+        --color-card-bg: #ffffff;
+        --color-text-dark: #2C2C2C;
+        --color-text-muted: #6B6B6B;
+        --color-primary-accent: #A88F6D;
+        --color-primary-accent-light: #C0A884;
+        --color-primary-accent-dark: #8B7351;
+        --color-secondary-accent: #f0c05a;
+        --color-secondary-accent-dark: #d4a54c;
+        --shadow-subtle: 0 3px 12px rgba(0, 0, 0, 0.04);
+        --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.08);
+        --shadow-button: 0 8px 25px rgba(168, 143, 109, 0.3);
+        --transition-speed: 0.3s ease-out;
+        --radius-soft: 8px;
+        --radius-pill: 50px;
+        --progress-track-bg: #e0e0e0;
+        --progress-fill-bg: var(--color-primary-accent);
+        --progress-step-active-bg: var(--color-primary-accent);
+        --progress-step-inactive-bg: var(--color-card-bg);
+        --progress-step-inactive-border: var(--color-text-muted);
+        --progress-text-color-active: #ffffff;
+        --progress-text-color-inactive: var(--color-text-muted);
+        --progress-step-completed-bg: var(--color-secondary-accent);
+        --progress-step-completed-border: var(--color-secondary-accent-dark);
+        --color-error-text: #c0392b;
+        --color-error-bg: #fbecec;
+        --color-error-border: #e7a7a7;
+        --primary-gold: #D4A64A;
+        --light-gold: #F5E6B8;
+        --dark-gold: #B8941F;
+        --success-green: #28a745;
+        --light-gray: #f8f9fa;
+    }
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        /* MODIFICATION: Utiliser 100vw pour la largeur pour une meilleure compatibilité */
+        width: 100vw;
+    }
+
+    body {
+        background: var(--color-background);
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-dark);
+        padding: 25px; /* Base padding */
+        box-sizing: border-box;
+        overflow-x: hidden; /* Prevents horizontal scroll from transitions */
+        position: relative;
+        /* MODIFICATION: Permet au body de scroller si le formulaire dépasse */
+        overflow-y: auto;
+    }
+
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://www.transparenttextures.com/patterns/subtle-zebra-stripes.png');
+        opacity: 0.08;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .form-container {
+        background: var(--color-card-bg);
+        border-radius: var(--radius-soft);
+        box-shadow: var(--shadow-card);
+        border: 1px solid #f5f5f5;
+        padding: 40px 45px 35px 45px; /* Base padding */
+        width: 900px;
+        max-width: 98vw; /* Ensures it never exceeds 98% of viewport width */
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden; /* Hides content outside container during transitions */
+        transition: box-shadow var(--transition-speed);
+        /* MODIFICATION: Hauteur flexible pour permettre le défilement si besoin */
+        height: auto;
+        min-height: calc(100vh - 50px); /* Hauteur minimale basée sur le viewport, ajustée par media queries */
+    }
+
+    .form-container:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3em; /* Base font size */
+        font-weight: 800;
+        color: var(--color-primary-accent);
+        margin: 0 0 35px 0;
+        letter-spacing: 2px;
+        text-align: center;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Progress Bar (Fixed at top) */
+    .progress-bar-container {
+        width: 100%;
+        position: fixed; /* Keep it fixed at the top */
+        top: 0;
+        left: 0;
+        background: var(--color-background);
+        padding: 15px 25px; /* Base padding */
+        box-sizing: border-box;
+        z-index: 101;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        height: 90px; /* Give it a fixed height to push content down */
+    }
+
+    /* Adjust form container padding to account for fixed progress bar */
+    .form-container {
+        /* MODIFICATION: Augmente le padding-top pour donner de l'espace au h1 et à la barre de progression */
+        padding-top: 150px; /* Espace pour le h1 et la barre de progression */
+    }
+
+    /* MODIFICATION: Ajuste le titre pour qu'il soit sous la barre de progression fixe */
+    #form-title {
+        position: absolute;
+        top: 100px; /* Ajuste cette valeur pour positionner le titre juste sous la barre de progression */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        text-align: center;
+        margin: 0; /* Supprime les marges par défaut qui pourraient interférer */
+    }
+
+
+    .progress-line {
+        position: absolute;
+        top: 50%;
+        left: 50px;
+        right: 50px;
+        transform: translateY(-50%);
+        height: 6px;
+        background: var(--progress-track-bg);
+        border-radius: var(--radius-pill);
+        z-index: 1;
+    }
+
+    .progress-fill {
+        position: absolute;
+        top: 50%;
+        left: 50px;
+        transform: translateY(-50%);
+        height: 6px;
+        background: var(--progress-fill-bg);
+        border-radius: var(--radius-pill);
+        width: 0%;
+        transition: width 0.4s ease-out;
+        z-index: 2;
+    }
+
+    .progress-dots {
+        position: absolute;
+        top: 50%;
+        left: 50px;
+        right: 50px;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        width: calc(100% - 100px);
+        z-index: 3;
+    }
+
+    .progress-dot {
+        width: 25px;
+        height: 25px;
+        background: var(--progress-step-inactive-bg);
+        border: 2px solid var(--progress-step-inactive-border);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 700;
+        color: var(--progress-text-color-inactive);
+        transition: all 0.3s ease-in-out;
+        position: relative;
+        font-size: 0.9em;
+    }
+
+    .progress-dot.active {
+        background: var(--color-primary-accent);
+        border-color: var(--color-primary-accent);
+        color: var(--progress-text-color-active);
+        box-shadow: 0 0 0 4px rgba(168, 143, 109, 0.2);
+    }
+
+    .progress-dot.completed {
+        background: var(--color-secondary-accent);
+        border-color: var(--color-secondary-accent-dark);
+        color: var(--progress-text-color-active);
+    }
+
+    .progress-dot-label {
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+        font-size: 0.7em;
+        color: var(--color-text-muted);
+        font-weight: 500;
+    }
+
+    /* Step container and individual steps */
+    #steps-container {
+        position: relative;
+        flex: 1;
+        background-color: var(--light-gray);
+        /* MODIFICATION: Retire overflow:hidden ici pour ne pas cacher le scroll du fieldset */
+        /* overflow: hidden; */
+        height: 800px; /* Ajout d'une min-height pour éviter un écrasement total sur petits écrans */
+        /* MODIFICATION: Permet le défilement si le contenu dépasse la hauteur du conteneur */
+        overflow-y: auto;
+
+    }
+
+    .form-step {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%; /* Important pour que le fieldset puisse prendre cette hauteur et scroller */
+        padding-top: 30px; /* Padding for content below legend */
+        /* MODIFICATION: Padding-bottom ajusté pour la navigation fixe */
+        padding-bottom: 100px; /* Doit être > que la hauteur de .form-navigation */
+        box-sizing: border-box;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(100%);
+        transition: transform 0.6s ease-out, opacity 0.6s ease-out, visibility 0.6s ease-out;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-step.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .form-step.leaving-left {
+        transform: translateX(-100%);
+    }
+
+    .form-step.leaving-right {
+        transform: translateX(100%);
+    }
+
+    /* Fieldset for each step */
+    .form-step fieldset {
+        border: none;
+        padding: 0;
+        margin: 0;
+        flex-grow: 1; /* Allow fieldset to grow and push content down */
+        display: flex;
+        flex-direction: column;
+        /* MODIFICATION CLÉ: Permet le défilement interne du contenu du fieldset */
+        overflow-y: auto;
+        /* MODIFICATION: Ajoute un peu de padding-right pour que la barre de défilement ne soit pas collée au contenu */
+        padding-right: 15px;
+    }
+
+    legend {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem; /* Augmenté légèrement pour la lisibilité */
+        font-weight: 500;
+        color: var(--color-primary-accent-dark);
+        margin-bottom: 20px;
+        text-align: center;
+        padding-top: 10px;
+    }
+
+    /* Summary Step Specifics */
+    #step-5 h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 2em;
+        color: var(--color-primary-accent);
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    #summary-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 auto 30px auto;
+        max-width: 700px;
+        text-align: left;
+        font-size: 1.1em;
+    }
+
+    #summary-list li {
+        background: var(--color-card-bg);
+        padding: 15px 25px;
+        margin-bottom: 15px;
+        border-radius: var(--radius-soft);
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        box-shadow: var(--shadow-subtle);
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    #summary-list li:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    #summary-list li strong {
+        color: var(--color-primary-accent-dark);
+        flex-shrink: 0;
+        font-weight: 600;
+        width: 150px;
+    }
+
+    #summary-list li span {
+        flex-grow: 1;
+        color: var(--color-text-dark);
+        font-weight: 400;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    #summary-list li span img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: var(--radius-soft);
+        border: 1px solid #eee;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .choices-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 10px;
+    }
+
+    .clear-btn {
+        background: none;
+        border: none;
+        color: var(--color-text-muted);
+        font-weight: 500;
+        cursor: pointer;
+        font-size: 0.9em;
+        text-decoration: underline;
+        transition: color 0.2s, background-color 0.2s;
+        padding: 6px 12px;
+        border-radius: var(--radius-soft);
+    }
+
+    .clear-btn:hover {
+        color: var(--color-primary-accent);
+        background: #fdf2e8;
+    }
+
+    .clear-btn:focus {
+        outline: 2px solid var(--color-primary-accent-light);
+        outline-offset: 2px;
+    }
+
+    .error-message {
+        color: var(--color-error-text);
+        background: var(--color-error-bg);
+        border: 1px solid var(--color-error-border);
+        border-radius: var(--radius-soft);
+        padding: 10px 18px;
+        margin-bottom: 10px;
+        font-size: 0.9em;
+        display: none; /* Controlled by JS */
+        text-align: center;
+        font-weight: 600;
+        animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+
+    .choices-container {
+        height: 100%; /* Permet au conteneur de prendre toute la hauteur disponible */
+        flex-grow: 1; /* Permet au conteneur de prendre l'espace vertical disponible */
+        overflow-y: auto; /* Active le défilement vertical si le contenu dépasse */
+        margin-bottom: 25px; /* Gardez votre marge inférieure */
+        padding-right: 10px; /* Espace pour la barre de défilement pour ne pas coller le contenu */
+    }
+
+    .choices-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+        padding: 0px;
+    }
+
+    .choice-item {
+        background: var(--color-card-bg);
+        border: 1px solid #f0f0f0;
+        border-radius: var(--radius-soft);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        position: relative;
+        outline: none;
+        box-shadow: var(--shadow-subtle);
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .choice-item:focus-within, .choice-item.selected {
+        border-color: var(--color-primary-accent);
+        box-shadow: 0 0 0 3px rgba(168, 143, 109, 0.2), var(--shadow-card);
+        transform: translateY(-5px);
+    }
+
+    .choice-item:hover:not(.selected) {
+        background: #fdfdfd;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border-color: #e8e8e8;
+    }
+
+    .choice-item img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: var(--radius-soft);
+        border: 1px solid #eeeeee;
+        box-shadow: 0 1px 5px rgba(0,0,0,0.03);
+        z-index: 1;
+    }
+
+    .dish-text-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+        color: white;
+        font-style: italic;
+        padding: 10px 5px;
+        box-sizing: border-box;
+        border-bottom-left-radius: var(--radius-soft);
+        border-bottom-right-radius: var(--radius-soft);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        z-index: 2;
+    }
+
+    .dish-text-overlay label {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 0.95em;
+        line-height: 1.3;
+        color: inherit;
+        font-style: inherit;
+        cursor: pointer;
+        z-index: inherit;
+    }
+
+    /* Hidden native checkboxes/radios */
+    .choice-item input[type="checkbox"],
+    .choice-item input[type="radio"] {
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        display: none;
+        width: 0;
+        height: 0;
+        margin: 0;
+        padding: 0;
+        position: absolute;
+        pointer-events: none;
+    }
+
+    /* Custom checkbox/radio indicator */
+    .custom-checkbox {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 28px;
+        height: 28px;
+        background: var(--color-card-bg);
+        border: 2px solid var(--color-primary-accent);
+        border-radius: 4px; /* Square for checkbox, adjust for radio */
+        cursor: pointer;
+        z-index: 3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.2s ease-in-out;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    /* Make custom-checkbox round for radio buttons */
+    .choice-item[role="radio"] .custom-checkbox {
+        border-radius: 50%;
+    }
+
+    .choice-item.selected .custom-checkbox {
+        background: var(--color-primary-accent);
+        border-color: var(--color-primary-accent);
+        transform: scale(1.1);
+    }
+
+    .custom-checkbox::after {
+        content: '';
+        font-family: 'Bootstrap-Icons';
+        font-size: 1.4em;
+        color: #ffffff;
+        display: none;
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    .choice-item[role="checkbox"].selected .custom-checkbox::after {
+        content: '\F26B';
+        display: block;
+        opacity: 1;
+    }
+
+    .choice-item[role="radio"].selected .custom-checkbox::after {
+        content: '';
+        display: block;
+        width: 12px;
+        height: 12px;
+        background: #ffffff;
+        border-radius: 50%;
+        opacity: 1;
+    }
+
+    /* Navigation Buttons */
+    .next-btn, #confirm-btn, #restart-btn {
+        background: var(--color-primary-accent);
+        color: #ffffff;
+        border: none;
+        padding: 16px 45px;
+        border-radius: 0; /* Boutons carrés */
+        cursor: pointer;
+        font-size: 1.15em;
+        font-weight: 600;
+        margin-top: 30px;
+        transition: all var(--transition-speed);
+        box-shadow: var(--shadow-button);
+        letter-spacing: 0.5px;
+        outline: none;
+        text-transform: uppercase;
+        align-self: flex-end;
+        min-width: 200px;
+        display: none; /* Controlled by JS */
+    }
+
+    .next-btn.visible-inline, #confirm-btn.visible-inline, #restart-btn.visible-inline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .next-btn:hover, #confirm-btn:hover {
+        background: var(--color-primary-accent-light);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(168, 143, 109, 0.4);
+    }
+
+    .next-btn:active, #confirm-btn:active {
+        transform: translateY(0);
+        box-shadow: var(--shadow-subtle);
+    }
+
+    #restart-btn {
+        background: var(--color-secondary-accent);
+        color: #ffffff;
+        box-shadow: 0 8px 25px rgba(240, 192, 90, 0.3);
+    }
+
+    #restart-btn:hover {
+        background: var(--color-secondary-accent-dark);
+        box-shadow: 0 10px 30px rgba(240, 192, 90, 0.4);
+    }
+
+    .form-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 25px 45px;
+        box-sizing: border-box;
+        background: var(--color-card-bg);
+        box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        z-index: 100;
+        height: auto;
+        min-height: 80px;
+    }
+
+    .nav-arrow {
+        background: var(--color-card-bg);
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        color: var(--color-text-dark);
+        width: 70px;
+        height: 45px;
+        border-radius: 0;
+        font-size: 1.6em;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+        outline: none;
+        line-height: 1;
+    }
+
+    .nav-arrow:hover, .nav-arrow:focus {
+        background: var(--color-primary-accent-light);
+        color: #ffffff;
+        border-color: var(--color-primary-accent-light);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .nav-arrow:disabled {
+        background: #f8f8f8;
+        color: #c0c0c0;
+        cursor: not-allowed;
+        box-shadow: none;
+        border-color: #e0e0e0;
+        transform: none;
+    }
+
+    /* --- Adaptations Responsives (Media Queries) --- */
+
+    /* Tablettes et petits écrans de bureau */
+    @media (max-width: 992px) {
+        body {
+            padding: 20px;
+        }
+        .form-container {
+            width: 95%;
+            padding: 30px 35px 30px 35px;
+            padding-top: 130px; /* Adjusted for slightly smaller progress bar */
+            min-height: calc(100vh - 40px);
+        }
+        #form-title {
+            top: 90px; /* Adjusted for smaller progress bar height */
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+        .progress-bar-container {
+            padding: 12px 20px;
+            height: 80px;
+        }
+        .progress-line, .progress-fill {
+            height: 5px;
+        }
+        .progress-dots {
+            width: calc(100% - 80px);
+            left: 40px;
+            right: 40px;
+        }
+        .progress-dot {
+            width: 22px;
+            height: 22px;
+            font-size: 0.85em;
+        }
+        .progress-dot-label {
+            font-size: 0.65em;
+            bottom: -18px;
+        }
+        .form-step {
+            padding-top: 80px;
+            padding-bottom: 90px;
+        }
+        .choice-item img {
+            height: 160px;
+        }
+        .dish-text-overlay label {
+            font-size: 0.9em;
+        }
+        .next-btn, #confirm-btn, #restart-btn {
+            padding: 14px 35px;
+            font-size: 1.05em;
+            min-width: 180px;
+        }
+        .nav-arrow {
+            width: 60px;
+            height: 40px;
+            font-size: 1.4em;
+        }
+        .form-navigation {
+            padding: 20px 35px;
+            min-height: 70px;
+        }
+        #summary-list {
+            font-size: 1em;
+        }
+    }
+
+    /* Téléphones (portrait et paysage) */
+    @media (max-width: 768px) {
+        body {
+            padding: 15px;
+        }
+        .form-container {
+            width: 100%;
+            padding: 25px 20px 25px 20px;
+            padding-top: 120px; /* Adjusted */
+            min-height: calc(100vh - 30px);
+        }
+        #form-title {
+            top: 80px; /* Adjusted */
+            font-size: 2em; /* Ensure it fits */
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .progress-bar-container {
+            padding: 10px 15px;
+            height: 70px;
+        }
+        .progress-line, .progress-fill {
+            width: calc(100% - 60px);
+            left: 30px;
+            right: 30px;
+        }
+        .progress-dots {
+            width: calc(100% - 60px);
+            left: 30px;
+            right: 30px;
+        }
+        .progress-dot {
+            width: 20px;
+            height: 20px;
+            font-size: 0.8em;
+        }
+        .progress-dot-label {
+            font-size: 0.6em;
+            bottom: -16px;
+        }
+        .form-step {
+            padding-top: 70px;
+            padding-bottom: 80px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+        legend {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        .choices-grid {
+            /* MODIFICATION CLÉ: Force les éléments à s'empiler en colonne sur les petits écrans */
+            grid-template-columns: 1fr;
+            gap: 15px; /* Augmente le gap pour plus d'espace */
+            padding: 0;
+        }
+        .choice-item {
+            padding: 15px; /* Légèrement réduit pour gagner de l'espace */
+        }
+        .choice-item img {
+            height: 120px; /* Réduit la hauteur des images pour gagner de la place */
+        }
+        .dish-text-overlay {
+            padding: 8px 5px;
+        }
+        .dish-text-overlay label {
+            font-size: 0.85em;
+        }
+        .custom-checkbox {
+            width: 24px;
+            height: 24px;
+            top: 8px;
+            right: 8px;
+        }
+        .custom-checkbox::after {
+            font-size: 1.2em;
+        }
+        .next-btn, #confirm-btn, #restart-btn {
+            padding: 12px 30px;
+            font-size: 1em;
+            min-width: 150px;
+            margin-top: 20px;
+        }
+        .form-navigation {
+            padding: 15px 20px;
+            min-height: 60px;
+        }
+        .nav-arrow {
+            width: 50px;
+            height: 35px;
+            font-size: 1.2em;
+        }
+    }
+
+    /* Petits téléphones (ex: iPhone 5/SE, ou écrans très étroits) */
+    @media (max-width: 500px) {
+        body {
+            padding: 10px;
+        }
+        .form-container {
+            padding-top: 100px; /* Adjusted */
+            padding-left: 15px;
+            padding-right: 15px;
+            min-height: calc(100vh - 20px);
+        }
+        #form-title {
+            top: 70px; /* Adjusted */
+            font-size: 1.8em;
+        }
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-container {
+            padding: 8px 10px;
+            height: 60px;
+        }
+        .progress-line, .progress-fill {
+            width: calc(100% - 40px);
+            left: 20px;
+            right: 20px;
+        }
+        .progress-dots {
+            width: calc(100% - 40px);
+            left: 20px;
+            right: 20px;
+        }
+        .progress-dot {
+            width: 18px;
+            height: 18px;
+            font-size: 0.75em;
+        }
+        .progress-dot-label {
+            font-size: 0.55em;
+            bottom: -14px;
+        }
+        .form-step {
+            padding-top: 60px;
+            /* MODIFICATION: Padding-bottom CRUCIAL pour les petits écrans où la nav s'empile */
+            padding-bottom: 120px; /* Laisser de l'espace pour les boutons de navigation qui s'empilent */
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+        legend {
+            font-size: 1.3em;
+            margin-bottom:15px;
+        }
+        .choice-item img {
+            height: 100px; /* Encore plus petit pour les très petits écrans */
+        }
+        .next-btn, #confirm-btn, #restart-btn {
+            padding: 10px 20px;
+            font-size: 0.9em;
+            min-width: 120px;
+        }
+        .form-navigation {
+            flex-direction: column; /* Stack buttons vertically */
+            gap: 10px;
+            padding: 10px 15px;
+            min-height: auto; /* Laisser 'auto' car la hauteur varie avec les boutons empilés */
+        }
+        .nav-arrow {
+            width: 100%;
+            height: 40px;
+            font-size: 1.2em;
+        }
+        .nav-arrow:not(:first-child) {
+            margin-top: 10px;
+        }
+        .form-navigation .next-btn,
+        .form-navigation #confirm-btn,
+        .form-navigation #restart-btn {
+            margin-top: 10px;
+            width: 100%;
+            min-width: unset;
+        }
+        #summary-list li {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            padding: 10px;
+        }
+        #summary-list li strong {
+            width: 100%;
+            text-align: center;
+        }
+        #summary-list li span {
+            width: 100%;
+            text-align: center;
+        }
+    }
+
+    /* NOUVELLE MEDIA QUERY POUR L'ORIENTATION PAYSAGE GÉNÉRALE */
+    @media (orientation: landscape) and (max-height: 600px) {
+        body {
+            padding: 10px; /* Réduire le padding général */
+            font-size: 0.9em; /* Réduire la taille de la police pour maximiser l'espace */
+        }
+        .form-container {
+            padding: 15px 20px; /* Réduire le padding du conteneur */
+            padding-top: 90px; /* Ajuster pour la barre de progression */
+            min-height: calc(100vh - 20px); /* Utiliser la hauteur du viewport moins le padding du body */
+            max-width: 100%; /* S'assurer qu'il prend toute la largeur disponible */
+        }
+        #form-title {
+            font-size: 1.6em; /* Plus petit en paysage */
+            margin-bottom: 10px;
+            top: 60px; /* Positionnement du titre */
+        }
+        .progress-bar-container {
+            height: 50px; /* Rendre la barre de progression plus compacte */
+            padding: 5px 10px;
+        }
+        .progress-dot {
+            width: 16px;
+            height: 16px;
+            font-size: 0.7em;
+        }
+        .progress-dot-label {
+            display: none; /* Masquer les labels des points de progression pour gagner de la place */
+        }
+        .progress-dots {
+            left: 20px;
+            right: 20px;
+            width: calc(100% - 40px);
+        }
+        .form-step {
+            padding-top: 50px; /* Moins d'espace en haut des étapes */
+            padding-bottom: 70px; /* Moins d'espace en bas des étapes */
+            padding-left: 10px;
+            padding-right: 10px;
+        }
+        legend {
+            font-size: 1.2em; /* Légende plus petite */
+            margin-bottom: 10px;
+        }
+        .choices-grid {
+            /* MODIFICATION: En paysage, on peut tenter une disposition en deux colonnes si l'espace le permet,
+               mais il faut être vigilant. Par défaut, 1fr est plus sûr. */
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Min-width plus petite pour les choix */
+            gap: 8px; /* Réduire le gap */
+        }
+        .choice-item {
+            padding: 8px; /* Réduire le padding des éléments de choix */
+        }
+        .choice-item img {
+            height: 80px; /* Images plus petites en paysage */
+        }
+        .dish-text-overlay {
+            padding: 5px; /* Padding minimal */
+            font-size: 0.75em; /* Taille de police plus petite */
+        }
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            top: 5px;
+            right: 5px;
+        }
+        .custom-checkbox::after {
+            font-size: 1em;
+        }
+        .form-navigation {
+            padding: 10px 15px; /* Padding plus faible */
+            min-height: 50px; /* Plus compact */
+            flex-direction: row; /* Garder les boutons sur une ligne si possible */
+            justify-content: space-between;
+        }
+        .nav-arrow {
+            width: 40px;
+            height: 30px;
+            font-size: 1em;
+        }
+        .next-btn, #confirm-btn, #restart-btn {
+            padding: 8px 15px;
+            font-size: 0.85em;
+            min-width: 100px;
+            margin-top: 0; /* Pas de marge supérieure si en ligne */
+        }
+        .form-navigation .next-btn,
+        .form-navigation #confirm-btn,
+        .form-navigation #restart-btn {
+            width: auto; /* Revenir à la largeur automatique */
+            min-width: unset;
+            margin-top: 0;
+        }
+        #summary-list li {
+            padding: 10px 15px;
+            gap: 10px;
+        }
+        #summary-list li strong {
+            width: 100px; /* Plus petit */
+            font-size: 0.9em;
+        }
+        #summary-list li span {
+            font-size: 0.85em;
+        }
+        #summary-list li span img {
+            width: 50px; /* Images de résumé plus petites */
+            height: 50px;
+        }
+    }
+    </style>
+</head>
+<body>
+<div class="form-container" role="form" aria-labelledby="form-title">
+    <div class="progress-bar-container" aria-hidden="true">
+        <div class="progress-line"></div>
+        <div class="progress-fill" id="progress-bar"></div>
+        <div class="progress-dots">
+            <div class="progress-dot active" id="dot-0">1<span class="progress-dot-label">Entrée</span></div>
+            <div class="progress-dot" id="dot-1">2<span class="progress-dot-label">Protéines</span></div>
+            <div class="progress-dot" id="dot-2">3<span class="progress-dot-label">Accomp.</span></div>
+            <div class="progress-dot" id="dot-3">4<span class="progress-dot-label">Légumes</span></div>
+            <div class="progress-dot" id="dot-4">5<span class="progress-dot-label">Dessert</span></div>
+            <div class="progress-dot" id="dot-5">6<span class="progress-dot-label">Résumé</span></div>
+        </div>
+    </div>
+
+    <div id="steps-container">
+        <form class="form-step active" id="step-0" autocomplete="off" aria-labelledby="legend0">
+            <fieldset>
+                
+                <div class="error-message" id="error-0">Veuillez choisir entre 1 et 2 entrées pour continuer.</div>
+                <div class="choices-container">
+                    <div class="choices-grid">
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-brochettes">
+                            <input type="checkbox" name="entrees" value="Mini Brochettes de Crevettes Exotiques" id="entree-1">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/ent1.jpg" alt="Mini Brochettes de Crevettes Exotiques">
+                            <div class="dish-text-overlay">
+                                <label id="label-brochettes" for="entree-1">Mini Brochettes de Crevettes Exotiques</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-foiegras">
+                            <input type="checkbox" name="entrees" value="Verrine de Foie Gras sur Lit de Figues" id="entree-2">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/ent2.jpg" alt="Verrine de Foie Gras sur Lit de Figues">
+                            <div class="dish-text-overlay">
+                                <label id="label-foiegras" for="entree-2">Verrine de Foie Gras sur Lit de Figues</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-thon">
+                            <input type="checkbox" name="entrees" value="Tartare de Thon Rouge à l'Avocat et Mangue" id="entree-3">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/ent3.jpg" alt="Tartare de Thon Rouge à l'Avocat et Mangue">
+                            <div class="dish-text-overlay">
+                                <label id="label-thon" for="entree-3">Tartare de Thon Rouge à l'Avocat et Mangue</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-saumon">
+                            <input type="checkbox" name="entrees" value="Blinis au Saumon Fumé et Crème Fraîche Citronnée" id="entree-4">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/ent4.jpg" alt="Blinis au Saumon Fumé et Crème Fraîche Citronnée">
+                            <div class="dish-text-overlay">
+                                <label id="label-saumon" for="entree-4">Blinis au Saumon Fumé et Crème Fraîche Citronnée</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-gaspacho">
+                            <input type="checkbox" name="entrees" value="Gaspacho Andalou Rafraîchissant à la Menthe" id="entree-5">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/ent5.jpg" alt="Gaspacho Andalou Rafraîchissant à la Menthe">
+                            <div class="dish-text-overlay">
+                                <label id="label-gaspacho" for="entree-5">Gaspacho Andalou Rafraîchissant à la Menthe</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-carpaccio">
+                            <input type="checkbox" name="entrees" value="Carpaccio de Boeuf Mariné aux Huiles Essentielles" id="entree-6">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/ent6.jpg" alt="Carpaccio de Boeuf Mariné aux Huiles Essentielles">
+                            <div class="dish-text-overlay">
+                                <label id="label-carpaccio" for="entree-6">Carpaccio de Boeuf Mariné aux Huiles Essentielles</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+
+        <form class="form-step" id="step-1" autocomplete="off" aria-labelledby="legend1">
+            <fieldset>
+                <legend id="legend1">2. Choisissez votre Protéine Principale (1 choix)</legend>
+                <div class="error-message" id="error-1">Veuillez choisir une protéine.</div>
+                <div class="choices-container">
+                    <div class="choices-grid">
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-boeuf">
+                            <input type="radio" name="proteine" value="Filet de Boeuf Rossini" id="proteine-1">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/pro1.jpg" alt="Filet de Boeuf Rossini">
+                            <div class="dish-text-overlay">
+                                <label id="label-boeuf" for="proteine-1">Filet de Boeuf Rossini</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-poisson">
+                            <input type="radio" name="proteine" value="Dos de Cabillaud en Croûte d'Herbes" id="proteine-2">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/pro2.jpg" alt="Dos de Cabillaud en Croûte d'Herbes">
+                            <div class="dish-text-overlay">
+                                <label id="label-poisson" for="proteine-2">Dos de Cabillaud en Croûte d'Herbes</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-volaille">
+                            <input type="radio" name="proteine" value="Suprême de Volaille Fermière aux Champignons" id="proteine-3">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/pro3.jpg" alt="Suprême de Volaille Fermière aux Champignons">
+                            <div class="dish-text-overlay">
+                                <label id="label-volaille" for="proteine-3">Suprême de Volaille Fermière aux Champignons</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-volaille-2">
+                            <input type="radio" name="proteine" value="Canard Confit aux Cerises" id="proteine-4">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/pro4.jpg" alt="Canard Confit aux Cerises">
+                            <div class="dish-text-overlay">
+                                <label id="label-volaille-2" for="proteine-4">Canard Confit aux Cerises</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-agneau">
+                            <input type="radio" name="proteine" value="Souris d'Agneau Confite au Romarin" id="proteine-5">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/pro5.jpg" alt="Souris d'Agneau Confite au Romarin">
+                            <div class="dish-text-overlay">
+                                <label id="label-agneau" for="proteine-5">Souris d'Agneau Confite au Romarin</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-porc">
+                            <input type="radio" name="proteine" value="Mignon de Porc aux Morilles" id="proteine-6">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/pro6.jpg" alt="Mignon de Porc aux Morilles">
+                            <div class="dish-text-overlay">
+                                <label id="label-porc" for="proteine-6">Mignon de Porc aux Morilles</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+
+        <form class="form-step" id="step-2" autocomplete="off" aria-labelledby="legend2">
+            <fieldset>
+                <legend id="legend2">3. Sélectionnez votre Accompagnement (1 choix)</legend>
+                <div class="error-message" id="error-2">Veuillez choisir un accompagnement.</div>
+                <div class="choices-container">
+                    <div class="choices-grid">
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-pommesdeterre">
+                            <input type="radio" name="accompagnement" value="Gratin Dauphinois Crémeux" id="accompagnement-1">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/acc1.jpg" alt="Gratin Dauphinois Crémeux">
+                            <div class="dish-text-overlay">
+                                <label id="label-pommesdeterre" for="accompagnement-1">Gratin Dauphinois Crémeux</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-riz">
+                            <input type="radio" name="accompagnement" value="Riz Basmati aux Amandes Effilées" id="accompagnement-2">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/acc2.jpg" alt="Riz Basmati aux Amandes Effilées">
+                            <div class="dish-text-overlay">
+                                <label id="label-riz" for="accompagnement-2">Riz Basmati aux Amandes Effilées</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-pates">
+                            <input type="radio" name="accompagnement" value="Tagliatelles Fraîches au Beurre de Sauge" id="accompagnement-3">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/acc3.jpg" alt="Tagliatelles Fraîches au Beurre de Sauge">
+                            <div class="dish-text-overlay">
+                                <label id="label-pates" for="accompagnement-3">Tagliatelles Fraîches au Beurre de Sauge</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-puree">
+                            <input type="radio" name="accompagnement" value="Purée de Pommes de Terre Truffée" id="accompagnement-4">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/acc4.jpg" alt="Purée de Pommes de Terre Truffée">
+                            <div class="dish-text-overlay">
+                                <label id="label-puree" for="accompagnement-4">Purée de Pommes de Terre Truffée</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-polenta">
+                            <input type="radio" name="accompagnement" value="Polenta Crémeuse aux Herbes" id="accompagnement-5">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/acc6.jpg" alt="Polenta Crémeuse aux Herbes">
+                            <div class="dish-text-overlay">
+                                <label id="label-polenta" for="accompagnement-5">Polenta Crémeuse aux Herbes</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-quinoa">
+                            <input type="radio" name="accompagnement" value="Quinoa Gourmand aux Petits Légumes" id="accompagnement-6">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/acc7.jpg" alt="Quinoa Gourmand aux Petits Légumes">
+                            <div class="dish-text-overlay">
+                                <label id="label-quinoa" for="accompagnement-6">Quinoa Gourmand aux Petits Légumes</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+
+        <form class="form-step" id="step-3" autocomplete="off" aria-labelledby="legend3">
+            <fieldset>
+                <legend id="legend3">4. Choisissez vos Légumes de Saison (2 choix max)</legend>
+                <div class="choices-actions">
+                    <button type="button" class="clear-btn" data-clear="legumes">Effacer la sélection</button>
+                </div>
+                <div class="error-message" id="error-3">Veuillez choisir entre 1 et 2 légumes.</div>
+                <div class="choices-container">
+                    <div class="choices-grid">
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-asperges">
+                            <input type="checkbox" name="legumes" value="Asperges Vertes Grillées" id="legume-1">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/leg1.jpg" alt="Asperges Vertes Grillées">
+                            <div class="dish-text-overlay">
+                                <label id="label-asperges" for="legume-1">Asperges Vertes Grillées</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-haricots">
+                            <input type="checkbox" name="legumes" value="Haricots Verts Croquants à l'Ail" id="legume-2">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/leg2.jpg" alt="Haricots Verts Croquants à l'Ail">
+                            <div class="dish-text-overlay">
+                                <label id="label-haricots" for="legume-2">Haricots Verts Croquants à l'Ail</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-carottes">
+                            <input type="checkbox" name="legumes" value="Carottes Glacées au Miel et Gingembre" id="legume-3">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/leg3.jpg" alt="Carottes Glacées au Miel et Gingembre">
+                            <div class="dish-text-overlay">
+                                <label id="label-carottes" for="legume-3">Carottes Glacées au Miel et Gingembre</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-brocolis">
+                            <input type="checkbox" name="legumes" value="Fleurons de Brocolis Sautés au Citron" id="legume-4">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/leg4.jpg" alt="Fleurons de Brocolis Sautés au Citron">
+                            <div class="dish-text-overlay">
+                                <label id="label-brocolis" for="legume-4">Fleurons de Brocolis Sautés au Citron</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-courgettes">
+                            <input type="checkbox" name="legumes" value="Tian de Courgettes et Tomates Provençales" id="legume-5">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/leg5.jpg" alt="Tian de Courgettes et Tomates Provençales">
+                            <div class="dish-text-overlay">
+                                <label id="label-courgettes" for="legume-5">Tian de Courgettes et Tomates Provençales</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="checkbox" aria-checked="false" aria-labelledby="label-epinards">
+                            <input type="checkbox" name="legumes" value="Épinards Frais à la Crème et Muscade" id="legume-6">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/leg6.jpg" alt="Épinards Frais à la Crème et Muscade">
+                            <div class="dish-text-overlay">
+                                <label id="label-epinards" for="legume-6">Épinards Frais à la Crème et Muscade</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+
+        <form class="form-step" id="step-4" autocomplete="off" aria-labelledby="legend4">
+            <fieldset>
+                <legend id="legend4">5. Choisissez votre Dessert Gourmand (1 choix)</legend>
+                <div class="error-message" id="error-4">Veuillez choisir un dessert.</div>
+                <div class="choices-container">
+                    <div class="choices-grid">
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-gateau">
+                            <input type="radio" name="dessert" value="Gâteau de Mariage Personnalisé (à préciser ultérieurement)" id="dessert-1">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/des1.jpg" alt="Gâteau de Mariage Personnalisé">
+                            <div class="dish-text-overlay">
+                                <label id="label-gateau" for="dessert-1">Gâteau de Mariage Personnalisé</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-chocolat">
+                            <input type="radio" name="dessert" value="Fondant au Chocolat Noir et Fruits Rouges" id="dessert-2">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/des2.jpg" alt="Fondant au Chocolat Noir et Fruits Rouges">
+                            <div class="dish-text-overlay">
+                                <label id="label-chocolat" for="dessert-2">Fondant au Chocolat Noir et Fruits Rouges</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-tarte">
+                            <input type="radio" name="dessert" value="Tarte Fine aux Pommes et Caramel Beurre Salé" id="dessert-3">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/des3.jpg" alt="Tarte Fine aux Pommes et Caramel Beurre Salé">
+                            <div class="dish-text-overlay">
+                                <label id="label-tarte" for="dessert-3">Tarte Fine aux Pommes et Caramel Beurre Salé</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-sorbet">
+                            <input type="radio" name="dessert" value="Assortiment de Sorbets Artisanaux" id="dessert-4">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/des4.jpg" alt="Assortiment de Sorbets Artisanaux">
+                            <div class="dish-text-overlay">
+                                <label id="label-sorbet" for="dessert-4">Assortiment de Sorbets Artisanaux</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-mousse">
+                            <input type="radio" name="dessert" value="Mousse aux Trois Chocolats" id="dessert-5">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/des5.jpg" alt="Mousse aux Trois Chocolats">
+                            <div class="dish-text-overlay">
+                                <label id="label-mousse" for="dessert-5">Mousse aux Trois Chocolats</label>
+                            </div>
+                        </div>
+                        <div class="choice-item" tabindex="0" role="radio" aria-checked="false" aria-labelledby="label-creme">
+                            <input type="radio" name="dessert" value="Crème Brûlée à la Vanille de Madagascar" id="dessert-6">
+                            <span class="custom-checkbox"></span>
+                            <img src="img/des6.jpg" alt="Crème Brûlée à la Vanille de Madagascar">
+                            <div class="dish-text-overlay">
+                                <label id="label-creme" for="dessert-6">Crème Brûlée à la Vanille de Madagascar</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+
+        <div class="form-step" id="step-5" aria-labelledby="legend5">
+            <fieldset>
+                <legend id="legend5">6. Récapitulatif et Validation</legend>
+                <h2 id="summary-title">Vérifiez votre sélection :</h2>
+                <ul id="summary-list">
+                    </ul>
+                <p class="confirmation">Votre menu est-il parfait ?</p>
+                <div style="text-align: center;">
+                    <button type="button" class="next-btn visible-inline btn btn-success" id="confirm-btn"><i class="bi bi-check-circle-fill"></i> Confirmer le Menu</button>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+
+    <div class="form-navigation">
+        <button type="button" class="btn btn-success" id="prev-btn" aria-label="Précédent" disabled>← Précédent</button>
+        <button type="button" class="btn btn-success" id="next-btn" aria-label="Suivant">Suivant →</button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const stepsContainer = document.getElementById('steps-container');
+        const steps = stepsContainer.querySelectorAll('.form-step');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressDots = document.querySelectorAll('.progress-dot');
+        const confirmBtn = document.getElementById('confirm-btn');
+        const summaryList = document.getElementById('summary-list');
+
+        let currentStep = 0;
+        const totalSteps = steps.length - 1; // Exclude the summary step for progress
+
+        function updateProgress() {
+            const progressPercentage = (currentStep / totalSteps) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+
+            progressDots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                dot.classList.remove('completed');
+                if (index <= currentStep) {
+                    dot.classList.add('active');
+                }
+                if (index < currentStep) {
+                    dot.classList.add('completed');
+                }
+            });
+        }
+
+        function showStep(stepIndex) {
+            // Détermine la direction de la transition
+            const directionClass = stepIndex > currentStep ? 'leaving-left' : 'leaving-right';
+
+            // Applique la classe de sortie à l'étape actuelle (si elle existe)
+            if (steps[currentStep]) {
+                steps[currentStep].classList.add(directionClass);
+            }
+
+            // Attend la fin de la transition pour masquer l'ancienne étape
+            setTimeout(() => {
+                if (steps[currentStep]) {
+                    steps[currentStep].classList.remove('active');
+                    steps[currentStep].classList.remove('leaving-left');
+                    steps[currentStep].classList.remove('leaving-right');
+                }
+
+                // Active la nouvelle étape
+                steps[stepIndex].classList.add('active');
+                currentStep = stepIndex;
+                updateButtons();
+                updateProgress();
+
+                // Gestion de l'affichage des boutons à l'étape récapitulative
+                if (currentStep === steps.length - 1) {
+                    showSummary();
+                    nextBtn.style.display = 'none';
+                    confirmBtn.classList.add('visible-inline');
+                } else {
+                    nextBtn.style.display = 'inline-flex';
+                    confirmBtn.classList.remove('visible-inline');
+                }
+            }, 600); // Durée de la transition CSS
+        }
+
+        function updateButtons() {
+            if (currentStep === 0) {
+                prevBtn.disabled = true;
+            } else {
+                prevBtn.disabled = false;
+            }
+
+            if (currentStep === steps.length - 2) {
+                nextBtn.textContent = 'Voir le Récapitulatif';
+            } else {
+                nextBtn.textContent = 'Suivant →';
+            }
+
+            if (currentStep === steps.length - 1) {
+                nextBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'inline-flex';
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                showStep(currentStep - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < steps.length - 1) {
+                const currentFormStep = steps[currentStep].querySelector('fieldset');
+                let isValid = true;
+                const errorDiv = steps[currentStep].querySelector('.error-message');
+                if (currentFormStep) {
+                    const legendText = currentFormStep.querySelector('legend').textContent;
+                    if (legendText.startsWith('1') || legendText.startsWith('4')) { // Entrées ou Légumes
+                        const checkedCount = steps[currentStep].querySelectorAll('input[type="checkbox"]:checked').length;
+                        if (checkedCount === 0 || checkedCount > 2) {
+                            isValid = false;
+                            if (errorDiv) errorDiv.style.display = 'block';
+                        } else if (errorDiv) errorDiv.style.display = 'none';
+                    } else if (legendText.startsWith('2') || legendText.startsWith('3') || legendText.startsWith('5')) { // Protéines, Accompagnement, Dessert
+                        const checkedCount = steps[currentStep].querySelectorAll('input[type="radio"]:checked').length;
+                        if (checkedCount !== 1) {
+                            isValid = false;
+                            if (errorDiv) errorDiv.style.display = 'block';
+                        } else if (errorDiv) errorDiv.style.display = 'none';
+                    }
+                }
+                if (isValid || currentStep === steps.length - 2) { // Allow moving to summary even if no final validation yet
+                    showStep(currentStep + 1);
+                }
+            }
+        });
+
+        function showSummary() {
+            summaryList.innerHTML = ''; // Clear previous summary
+            const categories = {
+                'entrees': 'Entrée(s)',
+                'proteine': 'Protéine',
+                'accompagnement': 'Accompagnement',
+                'legumes': 'Légume(s)',
+                'dessert': 'Dessert'
+            };
+
+            steps.forEach((stepElement, stepIndex) => {
+                if (stepIndex < steps.length - 1) { // Exclude summary step
+                    const legend = stepElement.querySelector('legend');
+                    if (!legend) return; // Skip if no legend
+
+                    const inputs = stepElement.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+                    let selectedValues = [];
+                    let imagePath = '';
+
+                    inputs.forEach(input => {
+                        if (input.checked) {
+                            selectedValues.push(input.value);
+                            const imgElement = input.closest('.choice-item').querySelector('img');
+                            if (imgElement) {
+                                imagePath = imgElement.src; // Prend la première image sélectionnée
+                            }
+                        }
+                    });
+
+                    if (selectedValues.length > 0) {
+                        const listItem = document.createElement('li');
+                        const categoryName = categories[inputs[0].name] || legend.textContent.split('.')[1].trim(); // Use mapped name or fallback
+
+                        const strong = document.createElement('strong');
+                        strong.textContent = categoryName + ':';
+                        listItem.appendChild(strong);
+
+                        const span = document.createElement('span');
+                        if (imagePath) {
+                            const img = document.createElement('img');
+                            img.src = imagePath;
+                            img.alt = selectedValues[0]; // Alt text from the first selected item
+                            span.appendChild(img);
+                        }
+                        span.append(document.createTextNode(selectedValues.join(', ')));
+                        listItem.appendChild(span);
+                        summaryList.appendChild(listItem);
+                    }
+                }
+            });
+        }
+
+
+        const choiceItems = document.querySelectorAll('.choice-item');
+        const checkboxes = document.querySelectorAll('.choice-item input[type="checkbox"], .choice-item input[type="radio"]');
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const parentItem = this.closest('.choice-item');
+                parentItem.classList.toggle('selected', this.checked);
+
+                const stepIndex = parseInt(this.closest('.form-step').id.split('-')[1]);
+                const errorDiv = steps[stepIndex].querySelector('.error-message');
+
+                if (this.name === 'entrees' && stepIndex === 0) {
+                    const checkedEntrees = document.querySelectorAll('#step-0 input[name="entrees"]:checked');
+                    if (checkedEntrees.length > 2) {
+                        this.checked = false;
+                        parentItem.classList.remove('selected');
+                        if (errorDiv) {
+                            errorDiv.textContent = "Vous ne pouvez choisir que 2 entrées.";
+                            errorDiv.style.display = 'block';
+                            setTimeout(() => errorDiv.style.display = 'none', 3000);
+                        }
+                    } else if (checkedEntrees.length > 0 && errorDiv) {
+                        errorDiv.style.display = 'none';
+                    }
+                } else if (this.name === 'legumes' && stepIndex === 3) {
+                    const checkedLegumes = document.querySelectorAll('#step-3 input[name="legumes"]:checked');
+                    if (checkedLegumes.length > 2) {
+                        this.checked = false;
+                        parentItem.classList.remove('selected');
+                        if (errorDiv) {
+                            errorDiv.textContent = "Vous ne pouvez choisir que 2 légumes.";
+                            errorDiv.style.display = 'block';
+                            setTimeout(() => errorDiv.style.display = 'none', 3000);
+                        }
+                    } else if (checkedLegumes.length > 0 && errorDiv) {
+                        errorDiv.style.display = 'none';
+                    }
+                } else if ((this.type === 'radio') && errorDiv) {
+                    // Pour les radios, si un est coché, l'erreur est levée
+                    errorDiv.style.display = 'none';
+                }
+            });
+        });
+
+        choiceItems.forEach(item => {
+            item.addEventListener('click', function(event) {
+                const checkbox = this.querySelector('input[type="checkbox"], input[type="radio"]');
+                // Évite de déclencher deux fois si on clique directement sur la checkbox ou son label
+                if (checkbox && event.target !== checkbox && !event.target.closest('.custom-checkbox') && !event.target.closest('label')) {
+                    checkbox.checked = !checkbox.checked;
+                    this.classList.toggle('selected', checkbox.checked);
+                    checkbox.dispatchEvent(new Event('change'));
+                }
+            });
+
+            item.addEventListener('keydown', function(event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    const checkbox = this.querySelector('input[type="checkbox"], input[type="radio"]');
+                    if (checkbox) {
+                        checkbox.checked = !checkbox.checked;
+                        this.classList.toggle('selected', checkbox.checked);
+                        checkbox.dispatchEvent(new Event('change'));
+                        event.preventDefault();
+                    }
+                }
+            });
+        });
+
+        const clearButtons = document.querySelectorAll('.clear-btn');
+        clearButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const target = this.dataset.clear;
+                const step = this.closest('.form-step');
+                if (step) {
+                    const checkboxesToClear = step.querySelectorAll(`input[name="${target}"]:checked`);
+                    checkboxesToClear.forEach(checkbox => {
+                        checkbox.checked = false;
+                        const parentItem = checkbox.closest('.choice-item');
+                        if (parentItem) {
+                            parentItem.classList.remove('selected');
+                        }
+                    });
+                    const stepIndex = parseInt(step.id.split('-')[1]);
+                    const errorDiv = steps[stepIndex].querySelector('.error-message');
+                    // Reset error message if a clear button is clicked on a step that has validation
+                    if (errorDiv) {
+                        errorDiv.style.display = 'none';
+                    }
+                }
+            });
+        });
+
+        confirmBtn.addEventListener('click', () => {
+            alert('Votre menu a été confirmé !'); // Ici, vous pouvez ajouter une logique de soumission de formulaire ou autre action de validation
+            // Optionnel: réinitialiser le formulaire après confirmation
+            // location.reload(); // Pour recharger la page
+        });
+
+        updateProgress();
+        updateButtons();
+        showStep(0); // Initialise l'affichage à la première étape
+    });
+</script>
+</body>
+</html>

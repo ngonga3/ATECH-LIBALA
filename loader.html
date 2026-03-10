@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atech Libala - Chargement</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fefafa; /* Dark red background matching the logo's heart */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-container {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        .logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .spinner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 4px solid transparent;
+            border-top: 4px solid #DAA520; /* Gold color matching the logo */
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+        }
+        
+        .tagline {
+            color: #DAA520; /* Gold color matching the logo */
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .loading-text {
+            color: #DAA520;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        
+        .loading-dots {
+            display: inline-block;
+            animation: dots 1.5s infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes dots {
+            0% { content: "."; }
+            33% { content: ".."; }
+            66% { content: "..."; }
+            100% { content: "."; }
+        }
+        @media (max-width: 480px) {
+            .logo-container {
+                width: 150px;
+                height: 150px;
+            }
+            .tagline {
+                font-size: 16px;
+            }
+            .loading-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader-container">
+        <div class="logo-container">
+            <img src="images/logo.png" alt="Atech Libala Logo" class="logo">
+            <div class="spinner"></div>
+        </div>
+        <!--
+        <div class="tagline">ATECH LIBALA</div>
+        <div class="tagline">NOUS VOUS INVITONS AUTREMENT</div>
+        -->
+        <div class="loading-text">
+            Chargement<span id="dots" class="loading-dots"></span>
+        </div>
+    </div>
+
+    <script>
+        // Animation for loading dots
+        const dots = document.getElementById('dots');
+        let dotCount = 0;
+    
+        setInterval(() => {
+            dotCount = (dotCount + 1) % 4;
+            dots.textContent = '.'.repeat(dotCount || 1);
+        }, 500);
+    
+        // Redirection automatique après 3 secondes (3000 ms)
+        // Obtenir l'URL de destination depuis l'URL actuelle
+        const params = new URLSearchParams(window.location.search);
+        const destination = params.get('redirect') || 'index.php'; // Valeur par défaut
+
+        // Redirection après 1 seconde
+        setTimeout(() => {
+            window.location.href = destination;
+        }, 1000);
+
+    </script>
+    
+</body>
+</html>

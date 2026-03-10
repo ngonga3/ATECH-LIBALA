@@ -1,0 +1,81 @@
+Cette solution:
+
+Génère un QR code avec des informations pertinentes de l'invité
+Sauvegarde l'image dans un dossier "qrcodes" (qui sera créé automatiquement)
+Affiche l'image sauvegardée plutôt que d'essayer d'afficher directement le contenu binaire
+
+Si vous préférez ne pas sauvegarder l'image et l'afficher directement, voici une alternative:
+
+<!-- QR Code -->
+<div class="qr-code" id="qrcode">
+    <?php
+    require __DIR__ . '/vendor/autoload.php';
+
+    use Endroid\QrCode\Builder\Builder;
+    use Endroid\QrCode\Writer\PngWriter;
+
+    // Générer des données plus pertinentes pour le QR code
+    $invite_id = $_SESSION['invite_id'];
+    $invite_nom = $_SESSION['invite_nom'];
+    $invite_prenom = $_SESSION['invite_prenom'];
+    
+    // Créer un texte avec les informations de l'invité
+    $text = "ATECH LIBALA - Invitation\nID: $invite_id\nNom: $invite_nom\nPrénom: $invite_prenom";
+    
+    // Générer le QR code
+    $result = Builder::create()
+        ->writer(new PngWriter())
+        ->data($text)
+        ->size(200) // Taille plus grande pour meilleure lisibilité
+        ->margin(10)
+        ->build();
+    
+    // Obtenir le contenu en base64 pour l'afficher directement
+    $dataUri = $result->getDataUri();
+    echo '<img src="' . $dataUri . '" alt="QR Code d\'invitation">';
+    ?>
+    <p class="qr-note">Ceci est votre code d'accès à la salle (présenter aux hôtesses svp)</p>
+</div>
+
+//SOLUTION 2
+<!-- QR Code -->
+<div class="qr-code" id="qrcode">
+    <?php
+    require __DIR__ . '/vendor/autoload.php';
+
+    use Endroid\QrCode\Builder\Builder;
+    use Endroid\QrCode\Writer\PngWriter;
+
+    // Générer des données plus pertinentes pour le QR code
+    $invite_id = $_SESSION['invite_id'];
+    $invite_nom = $_SESSION['invite_nom'];
+    $invite_prenom = $_SESSION['invite_prenom'];
+    
+    // Créer un texte avec les informations de l'invité
+    $text = "ATECH LIBALA - Invitation\nID: $invite_id\nNom: $invite_nom\nPrénom: $invite_prenom";
+    
+    // Générer le QR code
+    $result = Builder::create()
+        ->writer(new PngWriter())
+        ->data($text)
+        ->size(200) // Taille plus grande pour meilleure lisibilité
+        ->margin(10)
+        ->build();
+    
+    // Chemin où sauvegarder le QR code
+    $qrFilename = 'qrcodes/invite_' . $invite_id . '.png';
+    $qrPath = __DIR__ . '/' . $qrFilename;
+    
+    // Créer le répertoire s'il n'existe pas
+    if (!file_exists(__DIR__ . '/qrcodes')) {
+        mkdir(__DIR__ . '/qrcodes', 0755, true);
+    }
+    
+    // Sauvegarder le QR code dans un fichier
+    $result->saveToFile($qrPath);
+    
+    // Afficher l'image générée
+    echo '<img src="' . $qrFilename . '" alt="QR Code d\'invitation">';
+    ?>
+    <p class="qr-note">Ceci est votre code d'accès à la salle (présenter aux hôtesses svp)</p>
+</div>

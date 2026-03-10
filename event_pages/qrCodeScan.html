@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+    />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+     <!-- Inclusion de la bibliothèque html5-qrcode -->
+     <script src="https://unpkg.com/html5-qrcode"></script>
+    <title>Libala_Mariage system Management/Organisateur</title>
+  </head>
+  <body>
+    <!-- top navigation bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#sidebar"
+          aria-controls="offcanvasExample"
+        >
+          <span class="navbar-toggler-icon" data-bs-target="#sidebar"></span>
+        </button>
+        <a
+          class="navbar-brand me-auto ms-lg-0 ms-3 text-uppercase fw-bold"
+          href="index.html"
+          >Libala_Mariage
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#topNavBar"
+          aria-controls="topNavBar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="topNavBar">
+          <form class="d-flex ms-auto my-3 my-lg-0">
+            <div class="input-group">
+              <input
+                class="form-control"
+                type="search"
+                placeholder="Search"
+                aria-label="Search"
+                style="background-color: aliceblue;"
+              />
+              <button class="btn btn-primary" type="submit">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </form>
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle ms-2"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="bi bi-person-fill"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Action</a></li>
+                <li><a class="dropdown-item" href="#">Another action</a></li>
+                <li>
+                  <a class="dropdown-item" href="#">Something else here</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- top navigation bar -->
+    <!-- offcanvas -->
+    <div
+      class="offcanvas offcanvas-start sidebar-nav bg-dark"
+      tabindex="-1"
+      id="sidebar"
+    >
+      <div class="offcanvas-body p-0">
+        <nav class="navbar-dark">
+          <ul class="navbar-nav">
+       
+            <li>
+              <div class="text-muted small fw-bold text-uppercase px-3 mb-3">
+                GERER EVENEMENT
+              </div>
+            </li>
+            <li>
+              <a href="event.html" class="nav-link px-3">
+                <span class="me-2"><i class="bi bi-calendar-event"></i></span>
+                <span>Evenement</span>
+              </a>
+            </li>
+            <li>
+              <a href="tables.html" class="nav-link px-3">
+                <span class="me-2"><i class="bi bi-table"></i></span>
+                <span>Tables</span>
+              </a>
+            </li>
+            <li>
+              <a href="invites.html" class="nav-link px-3">
+                <span class="me-2"><i class="bi bi-people"></i></span>
+                <span>invités</span>
+              </a>
+            </li>
+            
+            <li>
+              <a href="medias.html" class="nav-link px-3">
+                <span class="me-2"><i class="bi bi-images"></i></i></span>
+                <span>Medias</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="qrCodeScan.html" class="nav-link px-3 active">
+                <span class="me-2"><i class="fas fa-qrcode"></i></span>
+                <span>Qr Code Scan</span>
+              </a>
+            </li>
+
+            <li>
+              <a href="boissons.html" class="nav-link px-3">
+                <span class="me-2"><i class="bi bi-cup-straw"></i></span>
+                <span>Boissons</span>
+              </a>
+            </li>
+
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- LE CONTENU PRINCIPAL DE MEDIAS -->
+    <main class="mt-5 pt-3">
+      <div class="container">
+        <div class="scanner-section">
+            <h2>SCANNER QR</h2>
+            <div id="reader"></div>
+            <button id="scanButton" class="scanner-btn">SCANNER</button>
+            <div class="form-group">
+                <label>Nom:</label>
+                <input type="text" id="nom" readonly>
+            </div>
+            <div class="form-group">
+                <label>Appellation:</label>
+                <input type="text" id="appellation" readonly>
+            </div>
+            <div class="form-group">
+                <label>Table:</label>
+                <input type="text" id="table" readonly>
+            </div>
+        </div>
+
+        <div class="invites-section">
+            <h2>PRESENCE INVITES</h2>
+            <table class="invites-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>First</th>
+                        <th>Last</th>
+                    </tr>
+                </thead>
+                <tbody id="invitesTableBody">
+                    <!-- Les invités seront ajoutés ici dynamiquement -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    </main>
+
+
+
+     <!-- Add Table Modal -->
+     <div class="modal fade" id="addTableModal" tabindex="-1">
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title">AJOUTER TABLE</h5>
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                  <form>
+                      <div class="mb-3">
+                          <input type="text" class="form-control" placeholder="Nom de la table">
+                      </div>
+                      <div class="mb-3">
+                          <input type="text" class="form-control" placeholder="Description">
+                      </div>
+                      <div class="mb-3">
+                          <input type="number" class="form-control" placeholder="Nombre invités">
+                      </div>
+                  </form>
+              </div>
+              <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                  <button type="button" class="btn btn-success">Confirmer</button>
+              </div>
+          </div>
+      </div>
+  </div>
+      <!-- Add Table Modal -->
+      <div class="modal fade" id="modifyTable" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">MODIFIER TABLE</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Nom de la table">
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Description">
+                        </div>
+                        <div class="mb-3">
+                            <input type="number" class="form-control" placeholder="Nombre invités">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-success">Confirmer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="scanQr.js"></script>
+    
+
+<style>
+  :root {
+      --primary-color: #004494;
+      --light-green: #e8f5e9;
+  }
+
+  body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: var(--primary-color);
+  }
+
+  .container {
+      display: flex;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 20px;
+  }
+
+  .scanner-section, .invites-section {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      flex: 1;
+  }
+
+  h2 {
+      margin-top: 0;
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+  }
+
+  #reader {
+      width: 100%;
+      max-width: 400px;
+      height: 300px;
+      margin: 20px auto;
+      border: 2px solid #ddd;
+  }
+
+  .scanner-btn {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 12px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+  }
+
+  .scanner-btn:hover {
+      opacity: 0.9;
+  }
+
+  .form-group {
+      margin: 15px 0;
+  }
+
+  .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+  }
+
+  .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      box-sizing: border-box;
+  }
+
+  .invites-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--light-green);
+  }
+
+  .invites-table th,
+  .invites-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+  }
+
+  .invites-table th {
+      background-color: var(--light-green);
+      font-weight: bold;
+  }
+
+  @media (max-width: 768px) {
+      .container {
+          flex-direction: column;
+      }
+  }
+</style>
+
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.0.2/dist/chart.min.js"></script>
+    <script src="./js/jquery-3.5.1.js"></script>
+    <script src="./js/jquery.dataTables.min.js"></script>
+    <script src="./js/dataTables.bootstrap5.min.js"></script>
+    <script src="./js/script.js"></script>
+
+  </body>
+</html>

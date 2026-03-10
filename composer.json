@@ -1,0 +1,7 @@
+{
+    "require": {
+        "endroid/qr-code": "^5.0",
+        "mike42/escpos-php": "^2.2"
+
+    }
+}

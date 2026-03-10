@@ -1,0 +1,503 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+body{
+  font-family: 'Cormorant Garamond', serif;
+}
+body,
+button {
+  font-family: "Inter", sans-serif;
+  background-color: #fbfbfb;
+}
+:root {
+  --offcanvas-width: 270px;
+  --topNavbarHeight: 56px;
+  --primary-dark: #1a1b2f;
+  --secondary-dark: #282a3e;
+  --accent-blue: #3170e5;
+  --dark-blue: #07296d;
+  --white: #fff;
+  --light-gray: #e4e6ec;
+  --orange-claire: #c38304;
+}
+contener-invite-table{
+  overflow: auto;
+}
+
+input{
+  background-color: var(--white);
+}
+.btn-primary{
+  background-color: var(--dark-blue);
+  border-color: var(--dark-blue);
+}
+.navbar{
+  background-color: var(--primary-dark);
+}
+.navbar .navbar-toggler{
+  border-color: #fff;
+}
+.card{
+  height: 40px;
+}
+
+.sidebar-nav {
+  width: var(--offcanvas-width);
+  background-color: var(--primary-dark);
+  color:var(--white)
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+}
+.sidebar-link .right-icon {
+  display: inline-flex;
+}
+.sidebar-link[aria-expanded="true"] .right-icon {
+  transform: rotate(180deg);
+}
+.offcanvas-body{
+  color: #fff;
+}
+/*CLIGNOTEMENT DE L'INDICATEUR 
+
+
+/*STYLE DE LA TABLES*/
+.conteneur-table{
+  /*height: max-content;*/
+  max-height: 500px;
+  background-color: var(--light-gray);
+  overflow-y: hidden;
+}
+
+.conteneur-list-table{
+  height: 400px;
+  overflow-y: hidden;
+}
+.table-card {
+  background-color: var(--dark-blue);
+  border-radius: 10px;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+}
+.table-card:hover {
+  background-color: var(--orange-claire);
+  cursor: pointer;
+
+}
+.capacity-info:hover{
+  background-color: var(--secondary-dark);
+  cursor: pointer;
+
+}
+
+.table-indicator-green {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-right: 10px;
+  display: inline-block;
+  background-color: #19d720;
+  border: 4px solid rgb(206, 175, 2); /* bordure dorée */
+}
+
+
+.table-indicator-rouge {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-right: 10px;
+  display: inline-block;
+  background-color: #f44336;
+  border: 4px solid rgb(206, 175, 2); /* bordure dorée */
+}
+
+.table-indicator-jaune {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-right: 10px;
+  display: inline-block;
+  background-color: #FFC107;
+  border: 3px solid #19d720; /* bordure dorée */
+}
+
+/*CLIGNOTEMENT DE L'INDICATEUR en vert*/
+#table-indicator-blink1 {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  margin-right: 10px;
+  display: inline-block;
+  animation: blink 1s infinite;
+  border: 4px solid rgb(206, 175, 2); 
+
+}
+
+@keyframes blink{
+
+   0%{
+    background-color: #f7f3f2;
+      }
+   50%{
+    background-color: #19d720;
+    
+      }
+   70%{
+    background-color: #f8fcf7;
+      }
+   
+   100%{
+    background-color: #00ff00;
+}
+   
+
+}
+
+
+
+.table-status {
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.capacity-info {
+  background-color: inherit;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.edit-button {
+  color: var(--accent-blue);
+  background: none;
+  border: none;
+  padding: 5px;
+}
+
+.modal-content {
+  background-color: var(--secondary-dark);
+  color: white;
+}
+
+.modal-header {
+  border-bottom: 1px solid #3d3f54;
+}
+
+.modal-footer {
+  border-top: 1px solid #3d3f54;
+}
+
+.form-control {
+  background-color: var(--white);
+  border: 1px solid #3d3f54;
+
+}
+
+.form-control:focus {
+  border-color: var(--accent-blue);
+  box-shadow: none;
+}
+
+.guests-table {
+  background-color: var(--secondary-dark);
+  border-radius: 10px;
+}
+
+.guests-table th,
+.guests-table td {
+  padding: 12px;
+  border-color: #3d3f54;
+}
+
+
+/*
+     LES STYLES POUR LE CONTUNU DE LA 
+     PAGE MEDIA GALLERY
+*/
+.gallery-item {
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.section-title {
+  background-color: #003366;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+.col-formulaire{
+  height: 100%;
+}
+
+    .section-title {
+      background-color: #d4af37;
+      color: black;
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+
+    .table thead {
+      background-color: #f1f1f1;
+    }
+
+    .event-table i {
+      font-size: 1rem;
+    }
+
+    .event-table a {
+      text-decoration: none;
+      color: #000;
+    }
+
+    .event-table a:hover {
+      color: #d4af37;
+    }
+
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+/*
+La taille du conteneur 
+image des mariés
+*/
+.conteneur-media{
+  max-height: 50%;
+}
+.conteneur-img{
+  max-height: 190px;
+  overflow-x: auto;
+}
+
+
+/*
+   STYLES DE LA PAGE BOISSONS
+*/
+.drink-image {
+  height: 30px;
+  margin-right: 15px; 
+}
+
+.check-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #4caf50;
+}
+input[type="checkbox"] {
+  background-color: #4caf50;
+}
+.carte-biere {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+  height: fit-content;
+  text-align: center;
+ 
+}
+.carte-biere::-webkit-keygen-select{
+  background-color: #f8a707;
+}
+
+.nom_boisson {
+  font-weight: bold;
+  font-size: 10px;
+  color : var(--dark-blue);
+}
+/* Ajoutez ces styles pour la classe .trash-icon-container */
+.trash-icon-container {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+}
+.trash-icon-container .bi-trash{
+  width: 20px;
+  color: #ab6908;  /* couleur par défaut */
+  cursor: pointer;
+}
+
+/* Changer la couleur de l'icône en rouge au survol */
+.trash-icon-container:hover .trash-icon {
+  color: red;
+}
+
+/* Assurer que la carte a une position relative pour que l'icône se place correctement */
+.card {
+  position: relative;
+}
+
+
+.carte-biere:hover {
+  background-color: #f8a707;
+  cursor: pointer;
+  transform: scale(1.05);
+  transition: transform 0.7s ease;
+  color : red;
+  
+}
+.carte-biere:hover .check-icon {
+  color: #4caf50;
+}
+.carte-biere:hover .drink-image {
+  transform: scale(1.1);
+  transition: transform 0.7s ease;
+}
+
+.carte-biere.selected {
+  background-color: #d4af37 !important;
+  color: black;
+  border: 2px solid #fff;
+}
+
+.carte-biere.selected .drink-image {
+  border: 2px solid black;
+}
+ .bg-gold {
+      background-color: #d4af37 !important;
+    }
+    .content-boisson {
+      height: 80vh;
+      overflow-x: none;
+    }
+    .cont-boiss-dispo {
+      height: 70vh;
+      overflow-x: auto;
+      overflow-y: none;
+      margin-top: 10px;
+      padding-right: 10px;
+    }
+
+    .form-control, .form-select {
+      border: 1px solid #d4af37;
+    }
+    h4, h5 {
+      color: rgb(8, 8, 8);
+    }
+
+/*
+   FIN STYLES DE LA PAGE BOISSONS
+*/
+
+.qrCode{
+  width : 100px;
+  height: 200px;
+}
+
+cont-boiss-dispo{
+  overflow-x: auto;
+  max-height: 450px;
+}
+.content-boisson{
+  background-color: #ffffff;
+}
+
+.bi-trash{
+  color: #ff0000;
+}
+.bi-trash:hover{
+  color: #ff0000;
+  cursor: pointer;
+  font-size: 17px;
+  transition: 0.1s;
+
+}
+
+/*
+Styles pour la page evenement
+*/
+
+.total-card {
+  border-color: #0d47a1;
+}
+
+.tag-card {
+  border-color: #e91e63;
+}
+
+.confirmed-card {
+  border-color: #4caf50;
+}
+
+.big-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1a237e;
+}
+.dashboard-card {
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  border: 2px solid #dee2e6;
+  margin: 10px;
+}
+.confirmed-card .tag-card .total-card:hover{
+  box-shadow:  0 11px rgb(181, 128, 5);
+  transform: scale(1.05);
+  transition: transform 0.7s ease;
+}
+ .cont-bois-even {
+    max-height: 200px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-bottom: 1rem;
+    max-height: calc(100vh - 300px); /* Ajustez "300px" selon l'espace au-dessus */
+  }
+
+
+
+
+
+
+@media (min-width: 992px) {
+  body {
+    overflow: auto !important;
+  }
+  .navbar-toggler {
+    border-color: #fff;
+  }
+  main {
+    margin-left: var(--offcanvas-width);
+  }
+  /* this is to remove the backdrop */
+  .offcanvas-backdrop::before {
+    display: none;
+
+  }
+  .sidebar-nav {
+    -webkit-transform: none;
+    transform: none;
+    visibility: visible !important;
+    height: calc(100% - var(--topNavbarHeight));
+    top: var(--topNavbarHeight);
+  }
+}

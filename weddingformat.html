@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antares-Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-blue-700">Antares-Technology</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-blue-700 transition duration-300">À Propos</a>
+                <a href="#services" class="text-gray-600 hover:text-blue-700 transition duration-300">Services</a>
+                <a href="#contact" class="text-gray-600 hover:text-blue-700 transition duration-300">Contact</a>
+            </div>
+            <button id="menu-btn" class="md:hidden text-gray-600 hover:text-blue-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <a href="#about" class="block py-2 px-6 text-gray-600 hover:bg-gray-100">À Propos</a>
+            <a href="#services" class="block py-2 px-6 text-gray-600 hover:bg-gray-100">Services</a>
+            <a href="#contact" class="block py-2 px-6 text-gray-600 hover:bg-gray-100">Contact</a>
+        </div>
+    </header>
+
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 animate-fadeInUp">L'avenir de la technologie est entre nos mains.</h1>
+            <p class="text-lg md:text-xl mb-8 animate-fadeInUp delay-100">Spécialistes en **Analyse de Données**, **Systèmes d'Information** et **Robotique**.</p>
+            <a href="#contact" class="bg-orange-500 text-white py-3 px-8 rounded-full font-semibold hover:bg-orange-600 transition duration-300 transform hover:scale-105">Commencer un projet</a>
+        </div>
+    </section>
+
+    <section id="about" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-blue-700 mb-12">À Propos d'Antares-Technology</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://via.placeholder.com/600x400" alt="Équipe d'Antares-Technology" class="rounded-lg shadow-lg">
+                </div>
+                <div>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Chez Antares-Technology, nous croyons que la technologie est un levier puissant pour la transformation. Notre mission est de fournir des solutions numériques innovantes et sur-mesure pour aider nos clients à atteindre leurs objectifs.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Notre expertise s'étend de l'analyse approfondie des données à la conception de systèmes complexes, en passant par le développement de solutions robotiques de pointe. Nous sommes votre partenaire pour un avenir plus intelligent et plus connecté.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="services" class="py-16 bg-blue-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-blue-700 mb-12">Nos Services</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-105">
+                    <div class="text-center text-blue-700 mb-4">
+                        <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13.5m-3 0V11h-3v8.5m0 0H9m12 0h-3M9 19v-4h3v4M4 11h3v8H4m0 0V11m0 8h-3m3 0V11"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-blue-700 mb-2">Analyse de Données</h3>
+                    <p class="text-gray-600 text-center">Transformez vos données brutes en informations stratégiques exploitables pour la prise de décision. </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-105">
+                    <div class="text-center text-orange-500 mb-4">
+                        <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 012-2m-2 2a2 2 0 002 2m7-10a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2zM5 10a2 2 0 002 2M5 10a2 2 0 012-2m7 12a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-blue-700 mb-2">Systèmes d'Information</h3>
+                    <p class="text-gray-600 text-center">Conception et développement de solutions logicielles et d'applications robustes pour optimiser vos processus. </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition duration-300 transform hover:scale-105">
+                    <div class="text-center text-blue-700 mb-4">
+                        <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4m-4-4l-4 4m0-4l-4-4m-4-4l-4 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-center text-blue-700 mb-2">Robotique</h3>
+                    <p class="text-gray-600 text-center">Création de solutions robotiques sur mesure pour l'automatisation et l'innovation dans divers secteurs. </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-16">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center text-blue-700 mb-12">Contactez-nous</h2>
+            <div class="max-w-xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+                <form action="#" method="POST" class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-gray-700">Nom Complet</label>
+                        <input type="text" id="name" name="name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-gray-700">Adresse Email</label>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="message" class="block text-gray-700">Votre Message</label>
+                        <textarea id="message" name="message" rows="4" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-orange-500 text-white py-2 px-6 rounded-full font-semibold hover:bg-orange-600 transition duration-300">Envoyer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Antares-Technology. Tous droits réservés.</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="hover:text-blue-400">Politique de Confidentialité</a>
+                <a href="#" class="hover:text-blue-400">Termes et Conditions</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
